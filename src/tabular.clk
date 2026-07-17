@@ -1,0 +1,63 @@
+mod tabular
+
+use &strx (repeat, truncate)
+
+# Plain-text tables: headers + rows of strings, aligned columns.
+
+type Option<a> = Some(a) | None
+
+# Width of column i across header and all rows.
+col-width : (header: Str, rows: [[Str]], i: Int) -> <> Int =
+  for row in rows fold w = str.len(header) do
+    match col.nth(row, i) {
+      Some(cell) => math.max(w, str.len(cell))
+      None => w
+    }
+
+widths : (headers: [Str], rows: [[Str]]) -> <> [Int] =
+  col.enum(headers) |> map(fn(p) => {
+    let (i, h) = p
+    col-width(h, rows, i)
+  })
+
+pad-cell : (cell: Str, w: Int) -> <> Str =
+  str.pad(cell, w, " ")
+
+render-row : (cells: [Str], ws: [Int]) -> <> Str =
+  let padded = col.zip(cells, ws) |> map(fn(p) => {
+    let (c, w) = p
+    pad-cell(truncate(c, w), w)
+  }) in
+  join(padded, " | ") |> trim-end
+
+# trim only trailing spaces (keep left padding intact)
+trim-end : (s: Str) -> <> Str =
+  let kept = str.chars(s) |> rev |> iter.of
+    |> iter.drop-while(fn(c) => c == " ")
+    |> iter.collect |> rev in
+  join(kept, "")
+
+# Render a table with a header row, separator, and data rows.
+pub render : (headers: [Str], rows: [[Str]]) -> <> Str =
+  let ws = widths(headers, rows) in
+  let head = render-row(headers, ws) in
+  let sep = ws |> map(fn(w) => repeat("-", w)) |> join("-+-") in
+  let body = rows |> map(fn(r) => render-row(r, ws)) in
+  join([head, sep] ++ body, "\n")
+
+# Render aligned key: value pairs.
+pub kv : (pairs: [(Str, Str)]) -> <> Str =
+  let keys = pairs |> map(fst) in
+  let kw = for k in keys fold w = 0 do math.max(w, str.len(k)) in
+  let lines = pairs |> map(fn(p) => {
+    let (k, v) = p
+    pad-cell(k, kw) ++ "  " ++ v
+  }) in
+  join(lines, "\n")
+
+test "widths" = widths(["ab", "c"], [["x", "yyyy"], ["zzz", ""]]) == [3, 4]
+test "render aligns" =
+  render(["name", "n"], [["ada", "1"], ["grace", "22"]]) ==
+    "name  | n\n------+---\nada   | 1\ngrace | 22"
+test "kv aligns" = kv([("id", "7"), ("name", "ada")]) == "id    7\nname  ada"
+
