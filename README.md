@@ -33,3 +33,4 @@ ERROR | 4
 | `kv` | `([(Str, Str)]) -> Str` | aligned key/value block |
 
 Run the tests with `clank test src`.
+"# clank-tabular" 
