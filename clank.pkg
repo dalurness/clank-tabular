@@ -1,7 +1,7 @@
 name = "tabular"
-version = "0.1.0"
+version = "0.1.1"
 description = "Plain-text table rendering for clank CLIs"
 repository = "https://github.com/dalurness/clank-tabular"
 
 [deps]
-strx = { path = "../clank-strx" }
+strx = { github = "dalurness/clank-strx", version = "0.1.0" }

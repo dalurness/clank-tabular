@@ -1,12 +1,12 @@
 {
   "lock_version": 1,
   "clank_version": "dev",
-  "resolved_at": "2026-07-17T09:06:03Z",
+  "resolved_at": "2026-07-18T06:29:36Z",
   "packages": {
     "strx@0.1.0": {
       "version": "0.1.0",
-      "resolved": "path:..\\clank-strx",
-      "integrity": "sha256:617f0e13a288647d274724f0d6fef783d40d3b8cd50878928c15d9710316cf62",
+      "resolved": "cache:strx@0.1.0",
+      "integrity": "sha256:4b8e857d8b73386a70aa653c6786a0544fb2e6f97829ef93635f9fb10da7b270",
       "deps": {},
       "effects": null
     }

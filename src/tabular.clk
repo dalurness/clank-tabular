@@ -32,10 +32,13 @@ render-row : (cells: [Str], ws: [Int]) -> <> Str =
 
 # trim only trailing spaces (keep left padding intact)
 trim-end : (s: Str) -> <> Str =
-  let kept = str.chars(s) |> rev |> iter.of
-    |> iter.drop-while(fn(c) => c == " ")
-    |> iter.collect |> rev in
-  join(kept, "")
+  str.chars(s) |> rev |> drop-blank |> rev |> join("")
+
+drop-blank : (cs: [Str]) -> <> [Str] =
+  match cs {
+    [" ", ..rest] => drop-blank(rest)
+    _ => cs
+  }
 
 # Render a table with a header row, separator, and data rows.
 pub render : (headers: [Str], rows: [[Str]]) -> <> Str =
