@@ -24,7 +24,7 @@ pad-cell : (cell: Str, w: Int) -> <> Str =
   str.pad(cell, w, " ")
 
 render-row : (cells: [Str], ws: [Int]) -> <> Str =
-  let padded = col.zip(cells, ws) |> map(fn(p) => {
+  let padded = zip(cells, ws) |> map(fn(p) => {
     let (c, w) = p
     pad-cell(truncate(c, w), w)
   }) in
