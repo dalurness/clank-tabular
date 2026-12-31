@@ -1,5 +1,6 @@
 name = "tabular"
 version = "0.1.2"
+clank = "0.3.0"
 description = "Plain-text table rendering for clank CLIs"
 repository = "https://github.com/dalurness/clank-tabular"
 
