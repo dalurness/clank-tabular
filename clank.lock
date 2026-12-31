@@ -1,14 +1,11 @@
 {
-  "lock_version": 1,
-  "clank_version": "dev",
-  "resolved_at": "2026-07-18T06:29:36Z",
+  "lock_version": 2,
   "packages": {
-    "strx@0.1.0": {
+    "github.com/dalurness/clank-strx": {
+      "name": "strx",
       "version": "0.1.0",
-      "resolved": "cache:strx@0.1.0",
-      "integrity": "sha256:4b8e857d8b73386a70aa653c6786a0544fb2e6f97829ef93635f9fb10da7b270",
-      "deps": {},
-      "effects": null
+      "commit": "a7ec9f6ffec03f27b2786a9439cf3caacb367b7c",
+      "hash": "sha256:aaf1c7b01de3fb65a33a6e8cf1a094375f5cb3bb8b546213a75fad12db92ff6d"
     }
   }
 }
